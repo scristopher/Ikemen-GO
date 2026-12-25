@@ -1,4 +1,4 @@
-//go:build !raw && !android
+//go:build !raw && !android && !ps5
 
 package main
 
@@ -6,10 +6,13 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"time"
 
 	findfont "github.com/flopp/go-findfont"
 	"github.com/sqweek/dialog"
 )
+
+func frameSleep(d time.Duration) { time.Sleep(d) }
 
 // Log writer implementation
 func NewLogWriter() io.Writer {

@@ -890,7 +890,7 @@ func (s *System) await(fps int) bool {
 
 	switch {
 	case diff >= 0 && diff < waitDuration+2*time.Millisecond:
-		time.Sleep(diff)
+		frameSleep(diff)
 		fallthrough
 	case now.Sub(s.redrawWait.lastDraw) > 250*time.Millisecond:
 		fallthrough

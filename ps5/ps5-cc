@@ -1,0 +1,9 @@
+#!/bin/bash
+T=$HOME/toolchains; export LD_LIBRARY_PATH=$T/llvm-18/lib-compat PS5_PAYLOAD_SDK=$T/ps5-sdk-unpack/ps5-payload-sdk PS5_CLANG=$T/llvm-18/bin/clang-18
+link=1; for a in "$@"; do case "$a" in -c|-E|-S|--version|-v|-dumpversion|-print-*|-dM) link=0;; esac; done
+if [ $link = 0 ]; then
+  args=(); for a in "$@"; do case "$a" in -pthread|-m64|-lpthread) ;; *) args+=("$a");; esac; done
+  exec sh "$(dirname "$0")/boilerplate/tooling/prospero-clang18" -Qunused-arguments -DPS5 "${args[@]}"
+fi
+out=a.out; objs=(); while [ $# -gt 0 ]; do case "$1" in -o) out=$2; shift;; *.o|*.a) objs+=("$1");; esac; shift; done
+exec "$T/llvm-18/bin/ld.lld" -shared --unresolved-symbols=ignore-all -o "$out" "${objs[@]}"

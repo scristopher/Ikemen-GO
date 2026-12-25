@@ -1,4 +1,4 @@
-//go:build !kinc && !android
+//go:build !kinc && !android && !ps5
 
 package main
 

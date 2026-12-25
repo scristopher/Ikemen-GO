@@ -180,6 +180,7 @@ type Texture_GL33 struct {
 	filter bool
 	handle uint32 // GL side handle
 	serial uint64 // Go side serial number
+	empty  bool
 }
 
 // Helper that wraps the actual GL call to generate a texture
@@ -213,6 +214,11 @@ func (r *Renderer_GL33) newTexture(width, height, depth int32, filter bool) Text
 	r.SetActiveTexture0() //gl.ActiveTexture(gl.TEXTURE0)
 
 	t := r.generateTexture(width, height, depth, filter)
+
+	if lateTextures {
+		t.empty = true
+		return t
+	}
 
 	format := t.MapInternalFormat(Max(depth, 8))
 	gl.BindTexture(gl.TEXTURE_2D, t.handle)
@@ -281,6 +287,7 @@ func (r *Renderer_GL33) newCubeMapTexture(widthHeight int32, mipmap bool, lowest
 
 // Bind a texture and upload texel data to it
 func (t *Texture_GL33) SetData(data []byte) {
+	t.empty = false
 	var interp int32 = gl.NEAREST
 	if t.filter {
 		interp = gl.LINEAR
@@ -308,6 +315,9 @@ func (t *Texture_GL33) SetData(data []byte) {
 }
 
 func (t *Texture_GL33) SetSubData(data []byte, x, y, width, height, stride int32) {
+	if t.empty {
+		t.SetData(nil)
+	}
 	var interp int32 = gl.NEAREST
 	if t.filter {
 		interp = gl.LINEAR

@@ -1,3 +1,43 @@
+# Ikemen GO: PS5 port
+
+This is a fork of [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO) 1.0.0 that runs on jailbroken PS5 consoles.
+The engine is the work of the Ikemen GO team, not ours. Credits and licences are in [NOTICE.md](NOTICE.md).
+
+Please report problems with the PS5 version here, not to the Ikemen GO team.
+
+## What works
+
+Menus, 1v1 and 4-player matches, sound and Lua mods, at 60 fps in 1920x1080. Tested on firmware 14.23.
+
+Not included: videos, tracker music (XM, MOD, IT, S3M) and Vulkan. Online play has not been tested.
+
+## Building
+
+On 64-bit Linux or WSL, with gcc, zlib, wget, unzip, patch and pkg-config installed:
+
+1. Unpack the [ps5-opengl](https://github.com/BlackBearRevived/ps5-opengl) 1.0.4 SDK to `~/toolchains/ps5-opengl-sdk-1.0.4`.
+2. Run `bash ps5/setup-toolchain.sh`.
+3. Run `bash ps5/build.sh`.
+
+The app folder is `ps5/build/PPSA99740`. Copy it to `/data/homebrew/` on the PS5.
+
+The game goes to `/data/ikemen-go/`: use the files of the Ikemen GO 1.0.0 release for Linux, without `Ikemen_GO_Linux` and `lib`.
+Characters, stages and screenpacks are added there as on a PC. Messages are in `/data/ikemen-go/ps5-log.txt`.
+
+## Controls
+
+| Buttons | |
+|---|---|
+| D-pad or left stick | directions |
+| Cross, Circle, R2 | A, B, C |
+| Square, Triangle, R1 | X, Y, Z |
+| L1, L2 | D, W |
+| Options | Start |
+| Touch pad | Menu, back |
+
+---
+
+The rest is upstream's README.
 
 <p align="center">
   <a href="https://ikemen-engine.github.io/">

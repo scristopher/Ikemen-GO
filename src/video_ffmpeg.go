@@ -1,3 +1,5 @@
+//go:build !novideo && !ps5
+
 package main
 
 import (

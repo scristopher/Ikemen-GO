@@ -1,3 +1,5 @@
+//go:build !ps5
+
 package main
 
 /*
